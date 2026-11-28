@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./Experience.module.css";
+import arrow_right from '@/public/arrow_right.svg';
 
 import { CoverflowCarousel } from "../CoverflowCarousel/CoverflowCarousel";
 
 const experiencePhotos = [
-  { src: "/Estrutura/Interno_2.jpg", alt: "Ambiente do Aruna" },
+  { src: "/Estrutura/embalagem_1.svg", alt: "Embalagem Aruna" },
   { src: "/bebidas/Bebidas.jpg", alt: "Bebida" },
   { src: "/Estrutura/Interno_1.jpg", alt: "Detalhe da mesa" },
-  { src: "/Estrutura/Deck.jpg", alt: "Equipe Aruna" },
-  { src: "/Estrutura/Fachada.jpeg", alt: "Fachada Aruna" },
+  { src: "/Estrutura/deck_1.svg", alt: "Deck Aruna" },
+  { src: "/Estrutura/uniforme_1.svg", alt: "Uniforme Aruna" },
+  { src: "/Estrutura/fachada_1.svg", alt: "Fachada Aruna" },
+  { src: "/Estrutura/embalagem_2.svg", alt: "Embalagem Aruna" },
+  { src: "/Estrutura/interno_2.svg", alt: "Ambiente do Aruna" },
   { src: "/pratos/Prato principal/Lombo_1.png", alt: "Prato Pincipal" },
   { src: "/bebidas/Bebida_1.jpg", alt: "Bebida" },
   { src: "/pratos/Massa/Ravioli_2.jpg", alt: "Massa" },
@@ -45,12 +49,13 @@ export function Experience() {
   return (
     <section
       ref={sectionRef}
-      id="experience"
+      id="restaurante"
       className={`${styles.experience} ${
         isVisible ? styles.isVisible : ""
       }`}
     >
-      <div className={`container ${styles.header}`}>
+     <div className="container">
+      <div className={styles.header}>
         <div className={styles.eyebrow}>
           <span>Experiência</span>
           <span className={styles.line} />
@@ -72,9 +77,17 @@ export function Experience() {
           especiais.
         </p>
       </div>
+    </div>
       <CoverflowCarousel items={experiencePhotos} />
       <div className={styles.actions}>
-          <a className={styles.btnSecondary}> Ver Galeria ↗</a>
+          <a className={`btn ${styles.btnSecondary}`}> Ver Galeria 
+           <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 24 24" 
+            height="16px" width="16px" fill="currentColor">
+            <path d="M14,18l-1.4-1.45L16.15,13H4V11H16.15L12.6,7.45L14,6l6,6l-6,6Z"/>
+          </svg>
+          </a>
         </div>
     </section>
   );

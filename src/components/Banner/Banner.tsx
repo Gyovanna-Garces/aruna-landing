@@ -6,7 +6,7 @@ export function Banner() {
       <div className={styles.content}>
         {/* Ícone superior */}
         <div className={styles.icon}>
-          <img src="/logo\logo-aruna-icon-coral.svg" alt="Ícone de Sol" />
+          <img src="/logo/logo-terracota.svg" alt="Ícone de Sol" />
         </div>
 
         {/* Frase central */}

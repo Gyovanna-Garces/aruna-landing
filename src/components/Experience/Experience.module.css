@@ -1,8 +1,7 @@
 .experience {
   width: 100%;
-  padding: 7rem 0;
-  background-color: var(--color-petroleum);
   overflow: hidden;
+  padding: 2rem 0;
 }
 
 .header {
@@ -15,65 +14,45 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4rem;
-  gap: var(--space-md);
   flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: 3rem;
 }
 
 .btnSecondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   background-color: transparent;
-  border: 1.5px solid #fff;
-  color: #fff;
-  padding: 0.75rem 1.75rem;
-  border-radius: var(--radius-button);
-  font-family: var(--ff-body);
-  font-weight: 600;
-  font-size: var(--fs-sm);
-  text-decoration: none;
-  transition: background-color 0.2s ease;
+  border: 1.5px solid var(--color-petroleum);
+  color: var(--color-petroleum);
 }
 .btnSecondary:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-3px);
+  background-color: color-mix(in srgb, var(--color-petroleum) 25%, transparent);
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-block;
   align-items: center;
+  padding-bottom: 0.5rem;
   justify-content: center;
   gap: 0.7rem;
   margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--color-gold);
   font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--color-sand-light);
+  letter-spacing: 0.15rem;
+  color: var(--clr-text-tag);
 }
 
-.line {
-  width: 28px;
-  height: 1px;
-  background-color: var(--color-gold);
-}
 
 .title {
   margin-bottom: 1.25rem;
-  font-family: var(--ff-heading);
-  font-size: 2.6rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: #FFFFFF;
 }
 
 .text {
-  font-family: var(--ff-body);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--clr-text-body);;
 }
 
 .eyebrow,
@@ -81,33 +60,30 @@
 .text {
   opacity: 0;
   transform: translateY(40px);
-}
-
-.eyebrow {
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.title {
   transition:
     opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0.1s;
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)
 }
 
-.text {
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0.2s;
-}
+.eyebrow { transition-duration: 0.8s; }
+.title   { transition-delay: 0.1s; }
+.text    { transition-delay: 0.2s; }
 
 .isVisible .eyebrow,
 .isVisible .title,
 .isVisible .text {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .title,
+  .text {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {

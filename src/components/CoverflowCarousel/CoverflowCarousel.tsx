@@ -9,6 +9,28 @@ interface CarouselItem {
   alt: string;
 }
 
+/* Medidas do Figma, relativas ao item central (380x460).
+   Índice = distância do centro: 0 = central, 1 = vizinhos, 2 = seguintes... */
+const SCALES = [1, 0.926, 0.835, 0.76, 0.7, 0.66]; // 351.91/380 e 317.22/380
+const OPACITIES = [1, 0.8, 0.6, 0.45, 0.3, 0.2];
+const GAP_RATIO = 32 / 380; // espaço entre as bordas, medido no print do Figma
+
+/** Valor da tabela na posição fracionária `a` (interpola; mantém o último valor depois do fim). */
+function sample(table: number[], a: number) {
+  const last = table.length - 1;
+  if (a >= last) return table[last];
+  const k = Math.floor(a);
+  return table[k] + (table[k + 1] - table[k]) * (a - k);
+}
+
+/** Deslocamento em px do centro do item a `a` posições do centro (extrapola depois do fim). */
+function positionX(xs: number[], a: number) {
+  const last = xs.length - 1;
+  if (a >= last) return xs[last] + (a - last) * (xs[last] - xs[last - 1]);
+  const k = Math.floor(a);
+  return xs[k] + (xs[k + 1] - xs[k]) * (a - k);
+}
+
 export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -25,48 +47,59 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
     lastX: 0,
     lastTime: 0,
     velocity: 0,
-    itemWidth: 380,
-    gap: 24,
     isMoved: false,
+    stride: 0, // px entre o central e o 1º vizinho (unidade do arrasto)
+    xs: [0] as number[], // posição (px) de cada degrau em relação ao centro
   });
 
   const animFrame = useRef<number | null>(null);
 
+  // Lê o tamanho real do item (definido no CSS) e recalcula as posições
   const updateDimensions = useCallback(() => {
-    const isMobile = window.innerWidth <= 768;
-    state.current.itemWidth = isMobile ? 260 : 380;
-    state.current.gap = isMobile ? 16 : 24;
+    const first = itemRefs.current[0];
+    if (!first) return;
+
+    const s = state.current;
+    const W = first.offsetWidth;
+    const gap = W * GAP_RATIO;
+
+    const xs = [0];
+    for (let k = 1; k < SCALES.length; k++) {
+      xs.push(xs[k - 1] + (W * SCALES[k - 1]) / 2 + gap + (W * SCALES[k]) / 2);
+    }
+
+    const oldStride = s.stride;
+    s.xs = xs;
+    s.stride = xs[1];
+
+    // No resize, mantém o mesmo item centralizado
+    if (oldStride) s.offset = (s.offset / oldStride) * s.stride;
   }, []);
 
   const render = useCallback(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const { stride, offset, xs } = state.current;
+    if (!stride) return;
 
-    const { itemWidth, gap, offset } = state.current;
-    const stride = itemWidth + gap;
-    const totalWidth = N * stride;
-    const halfTotal = totalWidth / 2;
+    const total = N * stride;
+    const half = total / 2;
 
     itemRefs.current.forEach((el, i) => {
       if (!el) return;
 
-      const rawPos = i * stride + offset;
-      let dist = ((rawPos % totalWidth) + totalWidth) % totalWidth;
-      if (dist >= halfTotal) {
-        dist -= totalWidth;
-      }
+      const raw = i * stride + offset;
+      let dist = ((raw % total) + total) % total;
+      if (dist >= half) dist -= total;
 
-      const norm = dist / (container.clientWidth / 2 || 1);
-      const absNorm = Math.min(Math.abs(norm), 1.5);
+      const p = dist / stride; // posição em "itens" a partir do centro
+      const a = Math.abs(p);
 
-      const scale = 1 - absNorm * 0.12;
-      const rotateY = -norm * 22;
-      const opacity = 1 - absNorm * 0.35;
-      const zIndex = Math.round((1 - absNorm) * 100);
+      const x = Math.sign(p) * positionX(xs, a);
+      const scale = sample(SCALES, a);
+      const opacity = sample(OPACITIES, a);
 
-      el.style.transform = `translate3d(${dist}px, -50%, 0) rotateY(${rotateY}deg) scale(${scale})`;
+      el.style.transform = `translate3d(${x}px, -50%, 0) scale(${scale})`;
       el.style.opacity = `${opacity}`;
-      el.style.zIndex = `${zIndex}`;
+      el.style.zIndex = `${Math.max(0, Math.round(100 - a * 20))}`;
     });
   }, [N]);
 
@@ -79,10 +112,8 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
         s.velocity *= 0.92;
       } else {
         s.velocity = 0;
-        const stride = s.itemWidth + s.gap;
-        const nearestIndex = Math.round(-s.offset / stride);
-        const snapTarget = -nearestIndex * stride;
-
+        const nearestIndex = Math.round(-s.offset / s.stride);
+        const snapTarget = -nearestIndex * s.stride;
         s.offset += (snapTarget - s.offset) * 0.14;
       }
     }
@@ -94,40 +125,28 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
   useEffect(() => {
     updateDimensions();
 
-    const stride = state.current.itemWidth + state.current.gap;
-    const initialIndex = Math.floor(N / 2);
-    state.current.offset = -initialIndex * stride;
+    const s = state.current;
+    s.offset = -Math.floor(N / 2) * s.stride;
 
     animFrame.current = requestAnimationFrame(tick);
-
-    const handleResize = () => {
-      updateDimensions();
-      render();
-    };
-
-    // ⌨️ Evento para navegar pelas teclas de seta
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const s = state.current;
-      const itemStride = s.itemWidth + s.gap;
-
-      if (e.key === "ArrowRight") {
-        s.offset -= itemStride;
-        s.velocity = 0;
-      } else if (e.key === "ArrowLeft") {
-        s.offset += itemStride;
-        s.velocity = 0;
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", updateDimensions);
 
     return () => {
       if (animFrame.current) cancelAnimationFrame(animFrame.current);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", updateDimensions);
     };
-  }, [N, tick, render, updateDimensions]);
+  }, [N, tick, updateDimensions]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const s = state.current;
+    if (e.key === "ArrowRight") {
+      s.offset -= s.stride;
+      s.velocity = 0;
+    } else if (e.key === "ArrowLeft") {
+      s.offset += s.stride;
+      s.velocity = 0;
+    }
+  };
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -141,9 +160,7 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
     s.velocity = 0;
     s.isMoved = false;
 
-    if (containerRef.current) {
-      containerRef.current.classList.add(styles.isDragging);
-    }
+    containerRef.current?.classList.add(styles.isDragging);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
@@ -167,11 +184,8 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
   };
 
   const handlePointerUp = () => {
-    const s = state.current;
-    s.isDragging = false;
-    if (containerRef.current) {
-      containerRef.current.classList.remove(styles.isDragging);
-    }
+    state.current.isDragging = false;
+    containerRef.current?.classList.remove(styles.isDragging);
   };
 
   const handleWheel = (e: React.WheelEvent) => {
@@ -185,13 +199,12 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
     const s = state.current;
     if (s.isMoved) return;
 
-    const stride = s.itemWidth + s.gap;
-    const totalWidth = N * stride;
-    const halfTotal = totalWidth / 2;
+    const total = N * s.stride;
+    const half = total / 2;
 
-    const rawPos = index * stride + s.offset;
-    let dist = ((rawPos % totalWidth) + totalWidth) % totalWidth;
-    if (dist >= halfTotal) dist -= totalWidth;
+    const raw = index * s.stride + s.offset;
+    let dist = ((raw % total) + total) % total;
+    if (dist >= half) dist -= total;
 
     s.offset -= dist;
     s.velocity = 0;
@@ -202,6 +215,7 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
       ref={containerRef}
       className={styles.container}
       tabIndex={0}
+      onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -221,7 +235,7 @@ export function CoverflowCarousel({ items }: { items: CarouselItem[] }) {
             src={item.src}
             alt={item.alt}
             fill
-            sizes="(max-width: 768px) 260px, 380px"
+            sizes="(max-width: 613px) 62vw, 380px"
             draggable={false}
             priority={i < 5}
           />

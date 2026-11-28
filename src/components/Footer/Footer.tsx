@@ -6,6 +6,8 @@ import { FaInstagram, FaFacebookF, FaTiktok, FaWhatsapp,} from "react-icons/fa";
 
 import styles from "./Footer.module.css";
 
+const INSTAGRAM_USER = "arunacozinha";
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
@@ -85,8 +87,8 @@ export function Footer() {
                 Fale com a gente
               </span>
 
-              <a href="mailto:contato@aruna.com.br">
-                contato@aruna.com.br
+              <a href="mailto:arunacozinhatropical@gmail.com">
+                arunacozinhatropical@gmail.com
               </a>
 
               <span className={styles.socialLabel}>
@@ -94,7 +96,7 @@ export function Footer() {
               </span>
 
               <div className={styles.socials}>
-                <a href="#" aria-label="Instagram">
+                <a href={`https://www.instagram.com/${INSTAGRAM_USER}`} aria-label="Instagram">
                   <FaInstagram />
                 </a>
                 <a href="#" aria-label="Facebook">
@@ -135,16 +137,16 @@ export function Footer() {
           </div>
 
           <nav className={styles.navigation}>
+             <a href="menu">Cardápio</a>
+            <span>|</span>
+
             <a href="#restaurante">O Aruna</a>
             <span>|</span>
 
-            <a href="#experiencia">Experiência</a>
+            <a href="#sabor">Nossa Cozinha</a>
             <span>|</span>
 
-            <a href="#menu">Sabores</a>
-            <span>|</span>
-
-            <a href="#galeria">Galeria</a>
+            <a href="galeria">Galeria</a>
             <span>|</span>
 
             <a href="#contato">Contato</a>
@@ -156,7 +158,7 @@ export function Footer() {
             </span>
 
             <Image
-              src="/logo/logo-aruna-icon-coral.svg"
+              src="/logo/logo-terracota.svg"
               alt=""
               width={32}
               height={32}

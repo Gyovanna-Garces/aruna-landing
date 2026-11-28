@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap');
 /* 
 ==========================================================================
    1. DESIGN TOKENS (Baseado no layout real do Aruna)
@@ -22,16 +21,20 @@
     --clr-accent: var(--color-terracota);
 
     /* --- TIPOGRAFIA --- */
-    --ff-heading: 'Fraunces', Georgia, serif;
-    --ff-body: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;
+    --ff-heading: var(--font-fraunces), 'Fraunces', Georgia, serif;
+    --ff-body: 'Proxima Nova', var(--font-manrope), Arial, sans-serif;
+    --ff-body-btn: 'DM Sans', var(--font-manrope), Arial, sans-serif; /* para os botões, que são menores e precisam de maior legibilidade */
     
     /* Tamanhos (valores do Figma, em rem) */
     --fs-title: 3.75rem;        /* 60px — Títulos (Fraunces) */
     --fs-subtitle: 3.125rem;    /* 50px — Subtítulos (Fraunces) */
     --fs-text-short: 2.5rem;    /* 40px — Corpo de texto curto (Fraunces) */
-    --fs-body: 1rem;            /* 16px — Corpo de texto geral (Proxima Nova) */
+    --fs-body: 1rem; 
+    --fs-body-btn: 0.875rem;           /* 16px — Corpo de texto geral (Proxima Nova) */
 
     /* Pesos */
+    --fw-bold: 700;
+    --fw-semibold: 600;
     --fw-regular: 400;
     --fw-light: 300;
     --fw-thin: 100;
@@ -53,8 +56,12 @@
     --space-lg: 2rem;
     --section-padding-desktop: 6rem;
     --section-padding-mobile: 4rem;
-    --container-width: 1200px
+    --container-width: 1200px;
+
+    --radius-card: 20px;                                   /* Figma */
+    --shadow-card: 0 7px 7px 0 rgba(40, 34, 110, 0.4);
 }
+
 
 /* ==========================================================================
    2. TEMA ESCURO (seções como Hero e Experiência)
@@ -215,8 +222,8 @@ h3,
     justify-content: center;
     gap: 0.5rem; /* espaço entre texto e seta, caso a seta seja um ícone */
     padding: var(--btn-padding-y) var(--btn-padding-x);
-    font-family: var(--ff-body);
-    font-size: var(--fs-body);
+    font-family: var(--ff-body-btn);
+    font-size: var(--fs-body-btn);
     font-weight: var(--btn-font-weight);
     line-height: 1.2;
     color: var(--color-sand);
@@ -225,7 +232,10 @@ h3,
     box-shadow: 0 0 0 0 transparent;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+    transition: background-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out, transform 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-3px);
 }
 
 .btn:focus-visible {

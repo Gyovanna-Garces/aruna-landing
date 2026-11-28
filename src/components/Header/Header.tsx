@@ -88,7 +88,12 @@ export function Header() {
             className={`btn btn-petroleum ${styles.mobileReserve}`}
             onClick={() => setMenuOpen(false)}
           >
-            Reserve sua mesa →
+            Reserve sua mesa <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 24 24" 
+            height="16px" width="16px" fill="currentColor">
+            <path d="M14,18l-1.4-1.45L16.15,13H4V11H16.15L12.6,7.45L14,6l6,6l-6,6Z"/>
+          </svg>
           </a>
         </nav>
 
@@ -97,7 +102,12 @@ export function Header() {
           href="/reserva"
           className={`btn ${reserveVariant} ${styles.btnReserve}`}
         >
-          Reserve sua mesa →
+          Reserve sua mesa <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 24 24" 
+            height="16px" width="16px" fill="currentColor">
+            <path d="M14,18l-1.4-1.45L16.15,13H4V11H16.15L12.6,7.45L14,6l6,6l-6,6Z"/>
+          </svg>
         </a>
 
         <button

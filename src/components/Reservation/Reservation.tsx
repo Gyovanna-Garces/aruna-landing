@@ -35,11 +35,11 @@ export function Reservation() {
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={`container ${styles.container}`}>
 
         <header className={styles.intro}>
-          <span className={styles.eyebrow}>Reservas</span>
+          <span className="section-tag">Reservas</span>
 
           <h1>Reserve sua mesa</h1>
 
@@ -229,6 +229,6 @@ export function Reservation() {
         </div>
 
       </div>
-    </main>
+    </div>
   );
 }

@@ -8,26 +8,27 @@
 
 .bgVideo {
   position: absolute;
-  top: 0;
+  top: -15%;            /* sobra para o parallax não mostrar vão no topo */
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 115%;
   object-fit: cover;
   object-position: 70% 60%;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
   z-index: 0;
-  will-change: transform;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 30, 32, 0.624) 23%,
-    rgba(0, 30, 32, 0.127) 52%,
-    rgba(0, 30, 32, 0) 77%,
-    rgba(0, 30, 32, 0.624) 84%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 30, 32, 0.55) 23%,
+      rgba(0, 30, 32, 0) 52%,
+      rgba(0, 30, 32, 0) 60%,
+      rgba(0, 30, 32, 0.55) 85%
+    );
   z-index: 1;
 }
 
@@ -40,13 +41,17 @@
 }
 
 .content {
-  max-width: 560px;
+  width: 100%;
+  max-width: 422px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; 
 }
 
 /* Título: fonte, tamanho e cor vêm do h1 global */
 .title {
-  line-height: 1; /* no Figma as duas linhas ficam bem juntas */
-  margin-bottom: 1.5rem;
+  line-height: 1;
+  margin: 0;
 }
 
 /* "Sabor." — itálico Fraunces em verde folha (ponto final incluso) */
@@ -58,23 +63,89 @@
 .description {
   font-size: var(--fs-body);
   line-height: 1.875; /* 30px sobre 16px */
-  margin-bottom: var(--space-lg);
+  margin: 0;
 }
 
 .actions {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  flex-wrap: wrap;
+}
+
+.actions > * {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 @media (max-width: 768px) {
   .hero {
-    height: 560px;
+    background-image: url("/hero3.png");
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+.bgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+  transform: none;   /* sem scale nem parallax */
+}
+
+   .overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 30, 32, 0.6) 31%,
+      rgba(0, 30, 32, 0.5) 56%,
+      rgba(0, 30, 32, 0.1) 86%,
+      rgba(0, 30, 32, 0) 95%
+    );
+  }
+
+  .heroContainer {
+    align-items: baseline;
+    padding-top: 7rem; /* Ajuste conforme a altura do seu header mobile */
+  }
+
+  .content {
+    max-width: 100%;
+    gap: 2rem; 
+  }
+
+   .title {
+    font-size: clamp(2.5rem, 10vw, 3.25rem); /* ~40px a 52px */
+    line-height: 1.05;
+  }
+
+  .description {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.6;
+    max-width: 340px;
   }
 
   /* Sem quebra forçada no celular: o texto flui sozinho */
   .brDesktop {
     display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: flex-start; /* Alinha à esquerda como na versão tablet/mobile da Img 1 */
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .actions > * {
+    width: 100%;
+    max-width: 280px; /* Se preferir que ocupe a largura toda como no mockup do iPhone da Img 1, basta remover esta linha */
   }
 }

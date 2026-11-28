@@ -1,7 +1,6 @@
 .page {
   min-height: 100vh;
   padding: 7rem 0 5rem;
-  background-color: var(--color-cream-bg);
 }
 
 .container {
@@ -10,43 +9,22 @@
   gap: 3rem;
 }
 
+/* --- INTRODUÇÃO --- */
+
 .intro {
   max-width: 720px;
 }
 
-.eyebrow {
-  display: block;
-  margin-bottom: 0.75rem;
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-
-  color: var(--color-coral);
-}
-
 .intro h1 {
   margin-bottom: 0.75rem;
-
-  font-family: var(--ff-heading);
-  font-size: 3.5rem;
-  font-weight: 400;
-  line-height: 1.05;
-
-  color: var(--color-petroleum);
 }
 
 .intro p {
   max-width: 60ch;
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-base);
   line-height: 1.7;
-
-  color: var(--clr-text-muted);
 }
+
+/* --- LAYOUT --- */
 
 .layout {
   display: grid;
@@ -57,21 +35,17 @@
 
 .panel {
   padding: 2rem;
-
-  background-color: var(--color-white);
-  border: 1px solid var(--color-sand);
-  border-radius: 20px;
+  background-color: var(--clr-bg-main);
+  border: 1px solid color-mix(in srgb, var(--color-petroleum) 25%, transparent);
+  border-radius: var(--radius-card);
 }
 
 .panel h2 {
   margin-bottom: 1.5rem;
-
-  font-family: var(--ff-heading);
   font-size: 1.6rem;
-  font-weight: 400;
-
-  color: var(--color-petroleum);
 }
+
+/* --- FORMULÁRIO --- */
 
 .form {
   display: flex;
@@ -92,11 +66,8 @@
 }
 
 .field label {
-  font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-
-  color: var(--clr-text-muted);
+  font-size: var(--fs-body-btn);
+  font-weight: var(--fw-semibold);
 }
 
 .field input,
@@ -104,78 +75,27 @@
 .field textarea {
   width: 100%;
   padding: 0.75rem 0.85rem;
-
-  background-color: var(--color-cream-bg);
-  border: 1px solid var(--color-sand);
+  background-color: var(--clr-bg-main);
+  border: 1px solid color-mix(in srgb, var(--color-petroleum) 35%, transparent);
   border-radius: 8px;
-
   font-family: var(--ff-body);
-  font-size: var(--fs-sm);
-  color: var(--color-text-dark);
-
-  outline: none;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  font-size: var(--fs-body);
+  color: var(--clr-text-body);
 }
 
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--color-petroleum);
-  box-shadow: 0 0 0 2px rgba(0, 82, 87, 0.1);
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
 }
 
 .field textarea {
   min-height: 90px;
   resize: vertical;
 }
-.viewToggle {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
 
-.viewToggle button {
-  flex: 1;
-  padding: 0.7rem 1rem;
-
-  background-color: var(--color-cream-bg);
-  border: 1px solid var(--color-sand);
-  border-radius: 8px;
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-
-  color: var(--color-text-dark);
-  cursor: pointer;
-
-  transition: all 0.2s ease;
-}
-
-.viewToggle button.active {
-  background-color: var(--color-petroleum);
-  border-color: var(--color-petroleum);
-  color: var(--color-white);
-}
-
-.planStage {
-  position: relative;
-  overflow: hidden;
-
-  border: 1px solid var(--color-sand);
-  border-radius: 12px;
-
-  background-color: var(--color-sand-light);
-}
-
-.planStage img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+/* --- ALTERNAR 2D / 3D --- */
 
 .viewToggle {
   display: flex;
@@ -186,35 +106,35 @@
 .viewToggle button {
   flex: 1;
   padding: 0.7rem 1rem;
-
-  background-color: var(--color-cream-bg);
-  border: 1px solid var(--color-sand);
+  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-petroleum) 35%, transparent);
   border-radius: 8px;
-
   font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-
-  color: var(--color-text-dark);
+  font-size: var(--fs-body-btn);
+  font-weight: var(--fw-semibold);
+  color: var(--clr-text-body);
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-  transition: all 0.2s ease;
+.viewToggle button:hover:not(.active) {
+  background-color: color-mix(in srgb, var(--color-petroleum) 10%, transparent);
 }
 
 .viewToggle button.active {
   background-color: var(--color-petroleum);
   border-color: var(--color-petroleum);
-  color: var(--color-white);
+  color: var(--color-sand);
 }
+
+/* --- PLANTA E MARCADORES --- */
 
 .planStage {
   position: relative;
   overflow: hidden;
-
-  border: 1px solid var(--color-sand);
+  background-color: var(--clr-bg-main);
+  border: 1px solid color-mix(in srgb, var(--color-petroleum) 25%, transparent);
   border-radius: 12px;
-
-  background-color: var(--color-sand-light);
 }
 
 .planStage img {
@@ -225,27 +145,18 @@
 
 .marker {
   position: absolute;
-
   width: 30px;
   height: 30px;
-
   transform: translate(-50%, -50%);
-
-  border: 2px solid var(--color-coral);
+  background-color: var(--color-sand);
+  border: 2px solid var(--color-terracota);
   border-radius: 50%;
-
-  background-color: rgba(253, 251, 247, 0.95);
-  color: var(--color-coral);
-
   font-family: var(--ff-body);
   font-size: 0.7rem;
-  font-weight: 700;
-
+  font-weight: var(--fw-bold);
+  color: var(--clr-text-body);
   cursor: pointer;
-
-  transition:
-    transform 0.15s ease,
-    background-color 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .marker:hover:not(:disabled) {
@@ -253,15 +164,16 @@
 }
 
 .marker.selected {
-  background-color: var(--color-coral);
+  background-color: var(--color-terracota);
   border-color: var(--color-petroleum);
-  color: var(--color-white);
+  color: var(--color-sand);
 }
 
 .marker.taken {
-  background-color: var(--color-sand);
-  border-color: var(--color-sand);
-  color: var(--clr-text-muted);
+  background-color: var(--color-petroleum);
+  border-color: var(--color-petroleum);
+  color: var(--color-sand);
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -269,16 +181,14 @@
   border-radius: 50%;
 }
 
+/* --- LEGENDA --- */
+
 .legend {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-
   margin-top: 1rem;
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  color: var(--clr-text-muted);
+  font-size: var(--fs-body-btn);
 }
 
 .legend span {
@@ -294,67 +204,70 @@
 }
 
 .free {
-  background-color: var(--color-white);
-  border: 2px solid var(--color-coral);
+  background-color: var(--clr-bg-main);
+  border: 2px solid var(--color-terracota);
 }
 
 .selectedDot {
-  background-color: var(--color-coral);
+  background-color: var(--color-terracota);
 }
 
 .takenDot {
-  background-color: var(--color-sand);
+  background-color: var(--color-petroleum);
+  opacity: 0.55;
 }
+
+/* --- BARRA DE SELEÇÃO + BOTÃO --- */
 
 .selectionBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-
   margin-top: 1.5rem;
   padding-top: 1rem;
-
-  border-top: 1px solid var(--color-sand);
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-sm);
-}
-
-.selectionBar strong {
-  color: var(--color-coral);
+  border-top: 1px solid color-mix(in srgb, var(--color-petroleum) 25%, transparent);
+  font-size: var(--fs-body);
 }
 
 .primaryButton {
-  padding: 0.75rem 1.5rem;
-
-  border: none;
-  border-radius: var(--radius-button);
-
-  background-color: var(--color-coral);
-  color: var(--color-white);
-
-  font-family: var(--ff-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  background-color: var(--color-terracota);
+  border: 0;
+  border-radius: var(--btn-radius);
+  font-family: var(--ff-body-btn);
+  font-size: var(--fs-body-btn);
+  font-weight: var(--btn-font-weight);
+  line-height: 1.2;
+  color: var(--color-sand);
   cursor: pointer;
-
   transition:
-    background-color 0.2s ease,
+    background-color 0.25s ease-in-out,
+    box-shadow 0.25s ease-in-out,
     transform 0.2s ease;
 }
 
 .primaryButton:hover:not(:disabled) {
-  background-color: var(--color-gold);
-  color: var(--color-petroleum);
-  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--color-terracota), black var(--btn-hover-darken));
+  box-shadow: var(--btn-hover-shadow);
+  transform: translateY(-3px);
 }
 
-.primaryButton:disabled {
+.primaryButton:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 3px;
+}
+
+.primaryButton:disabled,
+.primaryButton:disabled:hover {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background-color: var(--color-terracota);
 }
+
+/* --- RESPONSIVO --- */
 
 @media (max-width: 900px) {
   .layout {

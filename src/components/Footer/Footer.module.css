@@ -1,6 +1,6 @@
 .footer {
   width: 100%;
-  background-color: #f7eee5;
+  background-color: var(--color-sand);
   color: var(--color-petroleum);
 }
 

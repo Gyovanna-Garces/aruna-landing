@@ -1,13 +1,14 @@
 .container {
+  --item-w: clamp(220px, 62vw, 380px);
+  --item-h: calc(var(--item-w) * 460 / 380);
   position: relative;
   width: 100%;
-  height: 520px;
+  height: calc(var(--item-h) + 4rem);
   overflow: hidden;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  perspective: 1200px;
-  perspective-origin: center;
+ touch-action: pan-y; /* no celular: arrasto horizontal é do carrossel, vertical rola a página */
 }
 
 .container:active,
@@ -15,20 +16,22 @@
   cursor: grabbing;
 }
 
+.container:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: -4px;
+}
+
 .item {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 380px;
-  height: 460px;
-  margin-left: -190px; /* Metade da largura para centralizar perfeitamente */
-  border-radius: 20px;
+  width: var(--item-w);
+  height: var(--item-h);
+  margin-left: calc(var(--item-w) / -2);
+  border-radius: var(--radius-card, 20px);
   overflow: hidden;
+  box-shadow: var(--shadow-card, 0 7px 7px 0 rgba(40, 34, 110, 0.4));
   will-change: transform, opacity;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-  transition: box-shadow 0.3s ease;
 }
 
 .item img {

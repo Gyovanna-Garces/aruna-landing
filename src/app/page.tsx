@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import { Hero } from '@/components/Hero/Hero';
-import { Conceito } from '@/components/Conceito/Conceito';
+import { Contato } from '@/components/Contato/Contato';
 import { Experience } from '@/components/Experience/Experience';
 import  Sabores  from '@/components/Sabores/Sabores';
 import { Banner } from '@/components/Banner/Banner';
 import { CTA } from '@/components/CTA/CTA';
-import { OurTeam } from '@/components/Contact/OurTeam';
+import { OurTeam } from '@/components/Team/OurTeam';
+import styles from './page.module.css';
 
 
 export const metadata: Metadata = {
@@ -15,11 +16,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div>
+    <div className={styles.page}>
       <Hero />
       <Experience />
       <Sabores />
       <Banner />
+      <Contato />
       <CTA />
       <OurTeam />
       

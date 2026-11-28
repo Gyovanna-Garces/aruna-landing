@@ -1,0 +1,339 @@
+/* ==========================================================================
+   SEÇÃO DE CONTATO
+   Card petróleo (.theme-dark do global) com formulário em card areia.
+   ========================================================================== */
+
+.contato {
+  width: 100%;
+}
+
+.card {
+  --card-pad-x: clamp(1.5rem, 5.75vw, 5.5rem); /* 88px no desktop do Figma */
+  position: relative;
+  overflow: hidden;
+  padding: 2rem var(--card-pad-x) 0;
+  border-radius: var(--radius-card, 20px);
+}
+
+/* --- PARTE DE CIMA --- */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+  align-items: center; /* texto centralizado na altura do formulário */
+  column-gap: 2rem;
+}
+
+.info {
+  max-width: 24rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--ff-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-text-body);
+}
+
+.eyebrowLine {
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-gold);
+}
+
+.title {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-title);
+}
+
+.lead {
+  max-width: 20rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.infoList li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.infoList a:hover {
+  text-decoration: underline;
+}
+
+.icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- FORMULÁRIO (card areia dentro do card escuro) --- */
+
+.form {
+  /* volta aos tokens do tema claro dentro do card areia */
+  --clr-text-body: var(--color-petroleum);
+  --clr-text-heading: var(--color-petroleum);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 3rem;
+  border-radius: 2rem;
+  background-color: var(--color-sand);
+  color: var(--color-petroleum);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.label {
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-petroleum);
+}
+
+.input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background-color: #fff;
+  font-family: var(--ff-body);
+  font-size: 0.85rem;
+  color: var(--color-petroleum);
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-petroleum) 55%, white);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+.textarea {
+  min-height: 11.75rem;
+  resize: vertical;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding-block: 1.1rem;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.status {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-verde-folha);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.statusError {
+  border-left-color: var(--color-pitaya);
+}
+
+/* --- FOTO + MAPA --- */
+
+.gallery {
+  position: relative;
+  height: clamp(26rem, 38vw, 35rem);
+  /* anula o padding lateral do card: a foto encosta na borda esquerda */
+  margin: 6rem calc(var(--card-pad-x) * -1) 0;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 77%;
+  overflow: hidden;
+  border-radius: 0 10rem 6rem 0;
+}
+
+.photoImage {
+  object-fit: cover;
+}
+
+.map {
+  position: absolute;
+  right: 2rem;
+  bottom: 14%;
+  width: 37.5%;
+  aspect-ratio: 425 / 323;
+  overflow: hidden;
+  border: 6px solid var(--color-sand);
+  border-radius: 1rem;
+  background-color: var(--color-sand);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* --- RODAPÉ DO CARD --- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 7rem;
+  padding: 4.5rem 0 4rem;
+  font-family: var(--ff-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clr-text-body);
+  opacity: 0.8;
+}
+
+.footerLine {
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-gold);
+}
+
+/* --- ORNAMENTOS (padrão trançado em CSS; troque por SVG quando tiver) --- */
+
+.tiles {
+  position: absolute;
+  top: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tilesLeft {
+  left: 0;
+}
+
+.tilesRight {
+  right: 0;
+}
+
+.tile,
+.ornament {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.35) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.35) 0 2px, transparent 2px 9px);
+}
+
+.tile {
+  width: 2.2rem;
+  height: 6.25rem;
+}
+
+.tilesLeft .tile {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.tilesRight .tile {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+.tileGreen     { background-color: var(--color-verde-folha); }
+.tilePink      { background-color: var(--color-pitaya); }
+.tileTerracota { background-color: var(--color-terracota); }
+.tileGold      { background-color: var(--color-gold); }
+
+.ornament {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  width: 15.5rem;
+  height: 5.4rem;
+  border-radius: 1.5rem 0 0 1.5rem;
+  background-color: var(--color-terracota);
+}
+
+/* --- TABLET / MOBILE --- */
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+
+  .info {
+    max-width: none;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 9vw, 3.75rem);
+  }
+
+  .form {
+    padding: 2rem 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .gallery {
+    height: auto;
+    margin-top: 3.5rem;
+  }
+
+  .photo {
+    position: relative;
+    width: 92%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0 4rem 3rem 0;
+  }
+
+  .map {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 3rem);
+    margin: -3.5rem 1.5rem 0 auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .footer {
+    margin-left: 0;
+    padding: 2.5rem 0 5rem;
+  }
+
+  .ornament {
+    width: 9rem;
+    height: 3.25rem;
+  }
+
+  .tiles {
+    display: none;
+  }
+}

@@ -1,5 +1,13 @@
 export const pratos = [
   {
+    categoria: "Prato principal",
+    nome: "Lombo de namorado grelhado",
+    descricao:
+      "Legumes salteados, molho de passas, tuile preta e capuchinha.",
+    sazonalidade: "Primavera · Verão",
+    imagem: "/pratos/Prato principal/Lombo_02.png",
+  },
+  {
     categoria: "Entrada fria",
     nome: "Salada de radicchio, funcho e americana",
     descricao:
@@ -23,12 +31,5 @@ export const pratos = [
     sazonalidade: "Outono · Inverno",
     imagem: "/pratos/Massa/Ravioli_01.png",
   },
-  {
-    categoria: "Prato principal",
-    nome: "Lombo de namorado grelhado",
-    descricao:
-      "Legumes salteados, molho de passas, tuile preta e capuchinha.",
-    sazonalidade: "Primavera · Verão",
-    imagem: "/pratos/Prato principal/Lombo_02.png",
-  },
+  
 ];
